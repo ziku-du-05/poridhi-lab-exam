@@ -2,8 +2,8 @@
 
 Two-stage Terraform setup in `ap-southeast-1`:
 
-1. **`main/`** — bootstrap. Creates the S3 state bucket + DynamoDB lock table using **local state**.
-2. **`backend/`** — the real stack (2 peered VPCs, subnets, SGs, EC2s) with its state stored in **S3**.
+1. **`backend/`** — bootstrap. Creates the S3 state bucket + DynamoDB lock table using **local state**.
+2. **`main/`** — the real stack (2 peered VPCs, subnets, SGs, EC2s) with its state stored in **S3**.
 
 The backend stack cannot be initialised until the bootstrap stack exists, so run `main/` first.
 
@@ -11,11 +11,11 @@ The backend stack cannot be initialised until the bootstrap stack exists, so run
 
 ```
 tf-exam/
-├── main/                       # bootstrap: state bucket + lock table (local state)
+├── backend/                       # bootstrap: state bucket + lock table (local state)
 │   ├── main.tf                 # aws_s3_bucket, aws_s3_bucket_versioning, aws_dynamodb_table
 │   ├── variables.tf
 │   └── output.tf               # backend_s3_config, bucket/table names + ARNs
-└── backend/                    # workload: remote S3 backend
+└── main/                    # workload: remote S3 backend
     ├── backend.tf              # terraform { backend "s3" {} }  (partial config)
     ├── backend.hcl             # bucket / region / dynamodb_table / key / encrypt
     ├── main.tf                 # VPCs, subnets, IGW, route tables, SGs, key pair, EC2s
